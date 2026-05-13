@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesfaye Fund — Hope for Ethiopia</title>
+    <meta name="description" content="Tesfaye Fund is a student-run nonprofit dedicated to creating lasting change in Ethiopia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C8A44E;
+            --gold-light: #E8D5A0;
+            --green: #2D5016;
+            --green-deep: #1A3409;
+            --cream: #FAF6ED;
+            --cream-dark: #EDE5D4;
+            --text: #1A1A1A;
+            --text-muted: #5A5A5A;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s, box-shadow 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 246, 237, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+        }
+
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: var(--green-deep);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-deep);
+        }
+
+        .nav-donate {
+            background: var(--green-deep) !important;
+            color: var(--cream) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            transition: background 0.3s, transform 0.2s !important;
+        }
+
+        .nav-donate:hover {
+            background: var(--green) !important;
+            transform: translateY(-1px);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(200, 164, 78, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(45, 80, 22, 0.06) 0%, transparent 50%),
+                var(--cream);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: fadeUp 1s ease both;
+        }
+
+        .hero-tag::before,
+        .hero-tag::after {
+            content: '';
+            width: 2rem;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            line-height: 1.05;
+            color: var(--green-deep);
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            animation: fadeUp 1s 0.15s ease both;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeUp 1s 0.3s ease both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeUp 1s 0.45s ease both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--green-deep);
+            color: var(--cream);
+            padding: 1rem 2.25rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--green);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 52, 9, 0.2);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--green-deep);
+            padding: 1rem 2.25rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1.5px solid var(--green-deep);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--green-deep);
+            color: var(--cream);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-muted);
+            opacity: 0.4;
+        }
+
+        /* STATS BAR */
+        .stats {
+            background: var(--green-deep);
+            padding: 3rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--green-deep);
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* MISSION */
+        .mission {
+            background: var(--white);
+        }
+
+        .mission-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .mission-card {
+            padding: 2.5rem 2rem;
+            border-radius: 1rem;
+            background: var(--cream);
+            border: 1px solid var(--cream-dark);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+        }
+
+        .mission-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green-deep);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .mission-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            color: var(--green-deep);
+            margin-bottom: 0.75rem;
+        }
+
+        .mission-card p {
+            color: var(--text-muted);
+            font-size: 0.925rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--cream);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            aspect-ratio: 4/5;
+            background: var(--cream-dark);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-style: italic;
+            border: 2px dashed var(--gold-light);
+        }
+
+        .about-text h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--green-deep);
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA */
+        .cta {
+            background: var(--green-deep);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 100%, rgba(200, 164, 78, 0.1) 0%, transparent 60%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .cta h2 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta p {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold);
+            color: var(--green-deep);
+            padding: 1rem 2.5rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 164, 78, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: var(--text-muted);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--cream);
+            margin-bottom: 0.75rem;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .footer-contact {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-contact a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                gap: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* MOBILE NAV */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--green-deep);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">Tesfaye Fund</a>
+        <ul class="nav-links">
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#donate" class="nav-donate">Donate</a></li>
+        </ul>
+        <button class="mobile-menu-btn" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <span class="hero-tag">Student-Run Nonprofit</span>
+        <h1>Bringing <em>Hope</em> to Ethiopia</h1>
+        <p class="hero-sub">Tesfaye Fund is a Vanderbilt University student-run organization dedicated to creating sustainable, lasting change in Ethiopian communities.</p>
+        <div class="hero-buttons">
+            <a href="#donate" class="btn-primary">
+                Donate Now
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#mission" class="btn-secondary">Our Mission</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">—</div>
+            <div class="stat-label">Lives Impacted</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">—</div>
+            <div class="stat-label">Raised So Far</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">—</div>
+            <div class="stat-label">Team Members</div>
+        </div>
+    </div>
+
+    <!-- MISSION -->
+    <section class="mission" id="mission">
+        <div class="section-header reveal">
+            <p class="section-tag">What We Do</p>
+            <h2>Our Mission</h2>
+            <p>We believe every community deserves access to opportunity. Through direct action and grassroots partnerships, we work to build a brighter future.</p>
+        </div>
+        <div class="mission-grid">
+            <div class="mission-card reveal">
+                <div class="mission-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Program Area 1</h3>
+                <p>Description of your first focus area — what you do, who it helps, and why it matters. Replace this with real content.</p>
+            </div>
+            <div class="mission-card reveal">
+                <div class="mission-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                </div>
+                <h3>Program Area 2</h3>
+                <p>Description of your second focus area — what you do, who it helps, and why it matters. Replace this with real content.</p>
+            </div>
+            <div class="mission-card reveal">
+                <div class="mission-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <h3>Program Area 3</h3>
+                <p>Description of your third focus area — what you do, who it helps, and why it matters. Replace this with real content.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-image reveal">
+                <span>[ Add your photo here ]</span>
+            </div>
+            <div class="about-text reveal">
+                <p class="section-tag">Who We Are</p>
+                <h2>Built by Students, Driven by Purpose</h2>
+                <p>The Tesfaye Fund was started by students at Vanderbilt University who saw a need and decided to act. "Tesfaye" means "my hope" in Amharic — and that's exactly what we aim to deliver.</p>
+                <p>We are based in Marvin, North Carolina, with operations on the ground in Ethiopia. Every dollar raised goes directly toward our mission.</p>
+                <a href="#donate" class="btn-primary" style="margin-top: 1rem;">Support Our Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / DONATE -->
+    <section class="cta" id="donate">
+        <div class="cta-content reveal">
+            <h2>Be Part of the <em>Hope</em></h2>
+            <p>Your contribution directly funds our programs in Ethiopia. Every dollar counts.</p>
+            <a href="#" class="btn-gold">
+                Donate Now
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <p style="font-size: 0.8rem; margin-top: 1.5rem; opacity: 0.6;">Donate link coming soon — check back shortly.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+        <div class="footer-logo">Tesfaye Fund</div>
+        <p>A student-run nonprofit at Vanderbilt University</p>
+        <div class="footer-contact">
+            <a href="mailto:contact@tesfayefund.org">contact@tesfayefund.org</a>
+        </div>
+        <p style="margin-top: 1.5rem;">&copy; 2026 Tesfaye Fund. All rights reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
